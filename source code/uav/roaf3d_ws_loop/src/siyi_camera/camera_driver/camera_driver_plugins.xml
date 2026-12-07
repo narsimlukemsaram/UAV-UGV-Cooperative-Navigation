@@ -1,0 +1,6 @@
+<library path="gimbal_udp_driver">
+  <class name="GimbalUdpDriver" type="GimbalUdpDriver" base_class_type="camera_driver::CameraDriverBase">
+    <description>UDP driver for gimbal camera</description>
+  </class>
+  <!-- 可添加更多驱动 -->
+</library>

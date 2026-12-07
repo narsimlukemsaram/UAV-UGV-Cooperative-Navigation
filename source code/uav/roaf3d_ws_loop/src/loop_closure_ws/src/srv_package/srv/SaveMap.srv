@@ -1,0 +1,5 @@
+bool is_record_map
+bool is_record_pose
+string str_map_name
+---
+string feedback

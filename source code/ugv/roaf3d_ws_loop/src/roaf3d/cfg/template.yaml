@@ -1,0 +1,40 @@
+/odom_li:
+  ros__parameters:
+    odoba: # configuration for 3rdpath lib odoba
+      extrinsic_est_en: false # true: enable the online estimation of IMU-LiDAR extrinsic
+      update_local_map_en: true # true: enable odoba update local map, node will load all prior map
+      max_iteration: 4 # odoba is based on ieskf, the number limit the max num of update
+      parallel_threads_num: 2 # thread num that odoba cal residual in for loop, the higher the faster
+      down_sample_filter_size_surf: 0.5 # point clouds will be downsampled before futer process, this control the voxel size
+      dynamic_downsample_num: 2000 # if pointcloud is too big, odoba will try to random downsample it to guarantee the real-time performance of whole system, set to 0~10 to disbale it
+      imu_processor: # odoba's imu processor
+        acc_cov: 0.1
+        gyr_cov: 0.1
+        b_acc_cov: 0.0001
+        b_gyr_cov: 0.0001
+        extrinsic_T: [0.0, 0.0, 0.0] # lidar pose wrt imu
+        extrinsic_R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0] # lidar orientation wrt imu
+        static_grav: true # odoba will accumulate some imu msg to init system, if this set to true, the system's init state will tyr to make the imu's acc vec point to [0, 0, 1] in Front-Left-Up coordinate
+      localmap: # odoba support both ikd-tree and ivox, feel free to pick one u like
+        neighboor_points_limit: 5 # the nearest points u want to get
+        ikdtree:
+          refresh_threshold: 1.5 # same as Fast lio's MOV_THRESHOLE https://github.com/hku-mars/FAST_LIO/blob/478d436813b966df94fb91dd759f477f1a246296/src/laserMapping.cpp#L78
+          localmap_size: 1000.0 # localmap size
+          det_range: 450.0 # same as Fast lio's DET_RANGE https://github.com/hku-mars/FAST_LIO/blob/478d436813b966df94fb91dd759f477f1a246296/src/laserMapping.cpp#L77
+        ivox:
+          nearby_type: 18 # nearby search type (6 18 26)
+
+    common:
+      # Time offset between lidar and IMU calibrated by other algorithms, e.g. LI-Init (can be found in README).
+      # This param will take effect no matter what time_sync_en is.
+      # So if the time offset is not known exactly, please set as 0.0
+      time_offset_lidar_to_imu: 0.0
+      time_sync_en: false # ONLY turn on when external time synchronization is really not possible
+      lidar_type: 0 # 0 for Livox serials LiDAR, 1 for ouster LiDAR, 2 for rslidar
+
+      # set these two variables will enable relocation, leave empty will diable
+      prior_map_bag_path: "" # ros2 bag path for piror map
+      prior_map_topic: "" # prior map topic
+    lidar_processor:
+      closest_distance: 4.0 # any point in this range will be cut off
+      point_filter_num: 3 # processor will take a point every <3> points, set to 1 to take all points

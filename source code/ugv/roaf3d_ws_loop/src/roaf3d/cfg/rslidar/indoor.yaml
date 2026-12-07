@@ -1,0 +1,34 @@
+/odom_li:
+  ros__parameters:
+    odoba:
+      extrinsic_est_en: false # true: enable the online estimation of IMU-LiDAR extrinsic
+      max_iteration: 4
+      down_sample_filter_size_surf: 0.1
+      dynamic_downsample_num: 1800
+      imu_processor:
+        acc_cov: 0.1
+        gyr_cov: 0.1
+        b_acc_cov: 0.0001
+        b_gyr_cov: 0.0001
+        extrinsic_T: [0.0, 0.0, 0.0]
+        extrinsic_R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        static_grav: true
+      localmap:
+        neighboor_points_limit: 5
+        ikdtree:
+          refresh_threshold: 1.5
+          localmap_size: 1000.0
+          det_range: 450.0
+        ivox:
+          nearby_type: 18
+
+    common:
+      # Time offset between lidar and IMU calibrated by other algorithms, e.g. LI-Init (can be found in README).
+      # This param will take effect no matter what time_sync_en is. 
+      # So if the time offset is not known exactly, please set as 0.0
+      time_offset_lidar_to_imu: 0.0
+      time_sync_en: false # ONLY turn on when external time synchronization is really not possible
+      lidar_type: 2 # 0 for Livox serials LiDAR, 1 for ouster LiDAR,
+    lidar_processor:
+      closest_distance: 1.0
+      point_filter_num: 2

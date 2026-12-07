@@ -1,0 +1,30 @@
+#ifndef VSTATE_H
+#define VSTATE_H// 
+
+
+
+enum ClientState {
+	NOTCONNECT = 1,
+	CONNECTED_WAIT,
+	CONNECTED_MAP,
+	CONNECTED_LOCATE,
+	CONNECTED_RELOOP,
+	CONNECTED_REMAP,
+	CONNECTED_TMP
+};
+
+enum ScannerState{
+	WAITING = 1,
+	MAPPING,
+	LOCATING,
+	RELOOPING,
+	REMAPPING,
+	TMPING
+};
+
+enum SLAM_Algo{
+	point_lio = 1,
+	roaf3d
+};
+
+#endif

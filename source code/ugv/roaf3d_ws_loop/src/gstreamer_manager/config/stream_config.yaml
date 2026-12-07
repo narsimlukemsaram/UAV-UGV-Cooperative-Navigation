@@ -1,0 +1,26 @@
+# gstreamer_command: |
+#   gst-launch-1.0 -e \
+#     rtspsrc location="rtsp://192.168.144.25:8554/main.264" protocols=tcp latency=50 \
+#     ! queue max-size-buffers=2 leaky=downstream max-size-time=0 max-size-bytes=0 \
+#     ! rtph264depay \
+#     ! h264parse \
+#     ! vaapih264dec \
+#     ! vaapipostproc \
+#     ! vaapih264enc bitrate=6000 keyframe-period=30 \
+#     ! h264parse config-interval=-1 \
+#     ! rtph264pay config-interval=-1 pt=96 \
+#     ! udpsink host="192.168.1.100" port=5100 sync=false async=false
+
+gstreamer_command: |
+  gst-launch-1.0 -e \
+    rtspsrc location="rtsp://192.168.144.25:8554/main.264" protocols=tcp latency=50 drop-on-latency=true \
+    ! queue max-size-buffers=4 leaky=downstream max-size-time=0 max-size-bytes=0 \
+    ! rtph264depay \
+    ! h264parse config-interval=-1 \
+    ! rtph264pay config-interval=-1 pt=96 mtu=1200 \
+    ! udpsink host="192.168.144.129" port="7002" sync=false async=false
+
+precheck:
+  enable: true
+  script_path: "scripts/gstreamer_precheck.sh"
+  timeout_sec: 10

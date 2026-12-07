@@ -1,0 +1,40 @@
+devices:
+  - id: 0
+    name: "a8mini_front"
+    model: "a8mini"
+    enabled: true
+    driver_type: "GimbalUdpDriver"
+    config_file: "src/siyi_camera/camera_driver/config/device_0.yaml"
+    # capabilities:
+    #   thermal: false
+    #   visible_camera: true
+    #   digital_zoom: true
+    #   optical_zoom: false
+    #   ai_tracking: false
+    #   temperature_measurement: false
+    #   video_split: false
+    prepare:
+      enable: true
+      follow_mode: true
+      return_to_center: 1
+      auto_record: false
+
+  - id: 1
+    name: "zt6_front"
+    model: "zt6"
+    enabled: true
+    driver_type: "GimbalUdpDriver"
+    config_file: "src/siyi_camera/camera_driver/config/device_1.yaml"
+    # capabilities:
+    #   thermal: true
+    #   visible_camera: true
+    #   digital_zoom: true
+    #   optical_zoom: false
+    #   ai_tracking: false
+    #   temperature_measurement: true
+    #   video_split: true
+    prepare:
+      enable: true
+      follow_mode: true
+      return_to_center: 1
+      auto_record: false

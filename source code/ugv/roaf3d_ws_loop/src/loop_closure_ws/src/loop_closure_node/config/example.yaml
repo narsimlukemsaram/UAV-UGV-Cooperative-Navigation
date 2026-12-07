@@ -1,0 +1,39 @@
+/loop_closure_node:
+  ros__parameters:
+    common:
+      isRunOffline: true
+      load_bag_path: "/home/robot/git/roaf3d_ws/data/prior_map/2024-03-18-16-04-22"
+      sub_cloud_topic: "/out/cld/body"
+      sub_odom_topic: "/out/odom"
+      sub_gps_topic: "/gps/fix"
+      # sub_gps_topic: "/mavros/global_position/raw/fix"
+
+    extrinsic_T: [0.0, 0.0, 0.0]
+    extrinsic_R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+    GPS_To_Odom: [1.0, 0.0, 0.0, 0.027] # 全向车的
+    # GPS_To_Odom: [0.693, 0.0, 0.0, -0.721] # 旋转激光的
+    # extrinsic_T: [1.77, 0.0, -0.05]
+    # extrinsic_R: [-1.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 1.0]
+    # GPS_To_Odom: [0.681, 0.0, 0.0, 0.732] # mulran ddc01 数据集的
+    useGpsAltitude: true # 是否加入GPS的高度约束
+
+    directoryPath: "/home/robot/loop_closure_ws/data/"
+    pointSkipNum: 4 # 最开始接收的点云是全部点云，点太多，先每隔pointSkipNum个点过滤一遍
+
+    currFrameNumForICP: 1 # 用于ICP的当前帧数量，0表示只有当前帧，如果为1，表示包括当前帧及前后各一帧，如果为2，则是前后两帧以此类推
+    historyKeyFrameSearchNum: 50 # 用于ICP的回环帧数量，50的含义同上
+    loopNoiseScore:  0.0001 # 设置gtsam因子图中回环约束的协方差 （关键参数）
+    loopFitnessScoreThresshold: 0.2 # icp匹配结果采纳阈值
+    graphUpdateTimes: 3 # 遇到回环后额外优化的次数
+    
+    historyKeyFrameSearchRadius: 10.0 # 用于半径搜索回环检测时，选定搜索的半径范围和时间差
+    historyKeyFrameSearchTimeDiff: 30.0
+    loopClosureFrequency: 2.0 # 执行回环检测的频率
+
+    ###### 描述子 ######
+    useDescriptor: false  # 是否使用描述子检测回环，否则使用半径搜索方式检测回环(useDescriptor和useScanContext必须同时为false)
+    scancontext:
+      useScanContext: false # 是否使用scancontext描述子，useDescriptor为true时生效 
+      scDisThresh: 0.3
+      scMaximumRadius: 80.0
+    ####################

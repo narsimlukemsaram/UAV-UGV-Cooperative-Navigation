@@ -1,0 +1,13 @@
+ip: "192.168.144.25"
+port: 37260
+recv_timeout_ms: 2000
+retry_max: 3
+model: "a8mini"
+photo_save:
+  enable: true
+  base_url: "http://192.168.144.25:82/cgi-bin/media.cgi"
+  save_dir: "/home/khadas/roaf3d_ws_loop/a8mini_photos"
+  wait_after_photo_ms: 800
+  poll_timeout_ms: 5000
+  poll_interval_ms: 300
+  http_timeout_sec: 10

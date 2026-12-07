@@ -1,0 +1,29 @@
+uint8 CMD_ZOOM_LINKAGE_TOGGLE=1
+uint8 CMD_SET_THERMAL_PALETTE=2
+uint8 CMD_SET_VIDEO_MODE=3
+uint8 CMD_THERMAL_SHUTTER=4
+
+uint8 CMD_GLOBAL_TEMP=10
+uint8 CMD_POINT_TEMP=11
+uint8 CMD_AREA_TEMP=12
+
+uint8 cmd_type
+
+# 通用参数
+uint8 value
+
+# 测温坐标/区域参数
+uint16 x
+uint16 y
+uint16 width
+uint16 height
+
+---
+bool success
+string message
+
+# 测温结果，非测温命令时保持 0
+float32 max_temp
+float32 min_temp
+float32 avg_temp
+float32 point_temp

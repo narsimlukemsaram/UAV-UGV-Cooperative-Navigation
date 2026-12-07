@@ -1,0 +1,37 @@
+# gstreamer_command: |
+#   gst-launch-1.0 -e \
+#   rtspsrc location=${RTSP_SOURCE} latency=0 protocols=udp retry=5 timeout=1 \
+#   ! queue max-size-buffers=2 leaky=upstream max-size-time=0 max-size-bytes=0 \
+#   ! rtph264depay \
+#   ! h264parse \
+#   ! nvv4l2decoder output-io-mode=0 disable-dpb=true enable-error-check=0 \
+#   ! "video/x-raw(memory:NVMM),format=NV12" \
+#   ! nvv4l2h264enc maxperf-enable=1 control-rate=0 ratecontrol-enable=1 bitrate=${BITRATE} preset-level=1 num-B-Frames=0 insert-sps-pps=1 disable-cabac=0 profile=0 num-Ref-Frames=0 \
+#   ! rtph264pay config-interval=-1 pt=96 \
+#   ! udpsink host=${GROUND_STATION_IP} port=${UDP_PORT} qos-dscp=46 sync=false async=true
+
+# gstreamer_command: |
+#   gst-launch-1.0 -e \
+#   rtspsrc location="rtsp://192.168.144.30:8554/video1" latency=0 protocols=tcp retry=5 timeout=1 \
+#   ! queue max-size-buffers=2 leaky=upstream max-size-time=0 max-size-bytes=0 \
+#   ! rtph264depay \
+#   ! h264parse \
+#   ! nvv4l2decoder output-io-mode=0 disable-dpb=true enable-error-check=0 \
+#   ! "video/x-raw(memory:NVMM),format=NV12" \
+#   ! nvv4l2h264enc maxperf-enable=1 control-rate=0 ratecontrol-enable=1 bitrate=2000000 preset-level=1 num-B-Frames=0 insert-sps-pps=1 disable-cabac=0 profile=0 num-Ref-Frames=0 \
+#   ! rtph264pay config-interval=-1 pt=96 \
+#   ! udpsink host="192.168.144.100" port=5000 qos-dscp=46 sync=false async=true
+
+gstreamer_command: |
+  gst-launch-1.0 -e \
+    rtspsrc location="rtsp://192.168.144.30:8554/video1" \
+      protocols=tcp latency=20 drop-on-latency=true retry=5 name=src \
+    src. ! "application/x-rtp,media=video,encoding-name=H264,payload=96,clock-rate=90000" \
+        ! udpsink host="192.168.144.100" port=5000 qos-dscp=46 sync=false async=false
+
+
+#预检脚本配置
+precheck:  
+  enable: true
+  script_path: "scripts/gstreamer_precheck.sh"
+  timeout_sec: 10  # 预检超时时间

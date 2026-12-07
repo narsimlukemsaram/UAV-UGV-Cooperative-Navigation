@@ -1,0 +1,13 @@
+# 网络配置
+rtsp_source: "rtsp://192.168.144.30:8554/video1"
+ground_station_ip: "192.168.144.100"
+udp_port: 5000
+
+# 编码参数
+bitrate: 2000000  # 默认码率
+max_bitrate: 12000000  # 峰值码率
+
+# 硬件检查配置
+check_nvidia: true
+check_rtsp_timeout: 5  # RTSP检测超时(秒)
+check_udp_port: true

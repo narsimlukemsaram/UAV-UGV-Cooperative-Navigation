@@ -1,0 +1,20 @@
+%YAML:1.0
+---
+calibration_time: "2024年07月05日 星期五 11时14分07秒"
+image_width: 1920
+image_height: 1080
+flags: 0
+camera_matrix: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 1.3202567566289147e+03, 0., 9.7422611071593815e+02, 0.,
+       1.3192041219502917e+03, 5.7045211862784913e+02, 0., 0., 1. ]
+distortion_coefficients: !!opencv-matrix
+   rows: 1
+   cols: 5
+   dt: d
+   data: [ -4.0249637235159358e-01, 1.7282780708990575e-01,
+       5.1965896657445350e-04, 3.5837456185117797e-03,
+       1.0659841453061336e-02 ]
+avg_reprojection_error: 2.5393292854725567e+00

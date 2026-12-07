@@ -1,0 +1,9 @@
+show_image: false
+video_source: "udpsrc port=5001 timeout=10000000000 caps=application/x-rtp,media=video,encoding-name=H264,payload=96 ! \
+  queue ! rtph264depay ! h264parse ! nvv4l2decoder enable-max-performance=1 ! \
+  queue ! nvvidconv ! video/x-raw,format=BGRx,width=640,height=480 ! videoconvert ! appsink sync=false emit-signals=true drop=true max-buffers=2"
+
+show_video: true
+video_sink: "appsrc is-live=true ! \
+  video/x-raw,format=BGR ! queue ! videoconvert ! video/x-raw,format=BGRx ! nvvidconv ! \
+  nvv4l2h264enc insert-sps-pps=true ! h264parse ! rtph264pay config-interval=1 pt=96 ! udpsink host=192.168.144.100 port=5000 sync=false async=false"

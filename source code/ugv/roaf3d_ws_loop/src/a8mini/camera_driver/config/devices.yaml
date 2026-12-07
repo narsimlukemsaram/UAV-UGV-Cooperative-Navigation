@@ -1,0 +1,8 @@
+# 全局设备配置文件
+devices:
+  - id: 0
+    driver_type: "GimbalUdpDriver"
+    config_file: "src/a8mini/camera_driver/config/device_0.yaml" 
+  # - id: 1
+  #   driver_type: "GimbalUdpDriver"
+  #   config_file: "config/device_1.yaml"

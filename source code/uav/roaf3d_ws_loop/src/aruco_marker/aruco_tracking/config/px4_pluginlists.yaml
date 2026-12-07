@@ -1,0 +1,62 @@
+/**:
+  ros__parameters:
+    plugin_denylist:
+      # common
+
+      # extras
+      - image_pub
+      - vibration
+      - distance_sensor
+      - rangefinder
+      - wheel_odometry
+      - safety_area
+      - 3dr_radio
+      - cam_imu_sync
+      - gpsstatus
+      - actuator_control
+      - fake_gps
+      - obstacle
+      - debug_value
+      - vision_pose
+      - vision_speed
+      - adsb
+      - log_transfer
+      - mocap
+      - rallypoint
+      - play_tune
+      - mount_control
+      - terrain
+      - wind
+      - cellular_status
+      - ftp
+      - gps_input
+      - gps_rtk
+      - tdr_radio
+      - tunnel
+      - geofence
+      - nav_controller_output
+      - companion_process
+      - on_board_computer
+      - manual_control
+      - camera
+      - optical_flow
+      - esc_telemetry
+      - esc_status
+      - vfr_hud
+      - landing_target
+      - obstacle
+      - hil
+      - trajectory
+      - companion_process_status
+      - global_position
+      - gps_status
+      - guided_target
+      - home_position
+      - mag_calibration_status
+      - mission
+      - mocap_pose_estimate
+      - obstacle_distance
+      - wind_estimation
+
+    # plugin_allowlist:
+    #   - 'sys_*'

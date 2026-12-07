@@ -1,0 +1,19 @@
+uint8 CMD_PHOTO=1
+uint8 CMD_RECORD_START=2
+uint8 CMD_RECORD_STOP=3
+uint8 CMD_ZOOM_IN=4
+uint8 CMD_ZOOM_OUT=5
+uint8 CMD_CENTER=6
+uint8 CMD_FOLLOW_MODE=7
+uint8 CMD_LOCK_MODE=8
+uint8 CMD_FPV_MODE=9
+
+uint8 cmd_type
+float32 zoom_factor
+uint8 center_pos
+---
+bool success
+string message
+float32 current_yaw
+float32 current_pitch
+float32 current_roll

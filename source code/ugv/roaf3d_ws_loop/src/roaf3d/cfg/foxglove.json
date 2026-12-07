@@ -1,0 +1,587 @@
+{
+  "configById": {
+    "Plot!4kcdlrg": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/odom.pose.pose.position.x",
+          "enabled": true
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": false,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 5,
+      "foxglovePanelTitle": "pos.x"
+    },
+    "Plot!2ai77bn": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/odom.pose.pose.position.y",
+          "enabled": true
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": false,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 5,
+      "foxglovePanelTitle": "pos.y"
+    },
+    "Plot!3pl92mq": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/odom.pose.pose.position.z",
+          "enabled": true
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": false,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 5,
+      "foxglovePanelTitle": "pos.z"
+    },
+    "3D!4g849f2": {
+      "cameraState": {
+        "distance": 5.547791462363312,
+        "perspective": true,
+        "phi": 42.22031492865883,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0.026514568266138017,
+          0.10462116019816374,
+          0.0033228290521133577
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "thetaOffset": 133.10010377902307,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-position",
+      "followTf": "base_link",
+      "scene": {
+        "backgroundColor": "#222020",
+        "transforms": {
+          "showLabel": true,
+          "editable": false
+        },
+        "meshUpAxis": "y_up",
+        "enableStats": true
+      },
+      "transforms": {
+        "frame:base_link": {
+          "visible": true
+        },
+        "frame:odom": {
+          "visible": true
+        }
+      },
+      "topics": {
+        "/out/cld/body": {
+          "visible": true,
+          "colorField": "intensity",
+          "colorMode": "flat",
+          "colorMap": "turbo",
+          "flatColor": "#ffffffff",
+          "pointSize": 4
+        },
+        "/out/cld/world": {
+          "visible": true,
+          "colorField": "intensity",
+          "colorMode": "colormap",
+          "colorMap": "turbo",
+          "pointSize": 3,
+          "decayTime": 30000,
+          "explicitAlpha": 0.5
+        },
+        "/initialpose": {
+          "visible": false
+        },
+        "/move_base_simple/goal": {
+          "visible": false
+        },
+        "/out/path": {
+          "visible": false
+        },
+        "/foxglove/odom/marker": {
+          "visible": true
+        },
+        "/out/marker": {
+          "visible": true
+        },
+        "/foxglove/odom/path": {
+          "visible": true
+        },
+        "/studio_script/my_custom_topic": {
+          "visible": true
+        }
+      },
+      "layers": {
+        "f9f02cf4-01a7-4eab-9848-50ff5c87a1b0": {
+          "visible": true,
+          "frameLocked": true,
+          "label": "Grid",
+          "instanceId": "f9f02cf4-01a7-4eab-9848-50ff5c87a1b0",
+          "layerId": "foxglove.Grid",
+          "frameId": "odom",
+          "lineWidth": 1,
+          "color": "#878787ff",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "order": 1,
+          "size": 10,
+          "divisions": 10
+        }
+      },
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "imageMode": {}
+    },
+    "Plot!7xwviy": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/odom.twist.twist.linear.x",
+          "enabled": true
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/odom.twist.twist.linear.y",
+          "enabled": true
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/odom.twist.twist.linear.z",
+          "enabled": true
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": false,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 5,
+      "foxglovePanelTitle": "linear velocity"
+    },
+    "Plot!4fd3tnv": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/debug.data[12]",
+          "enabled": true,
+          "label": "residual.0"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/debug.data[13]",
+          "enabled": true,
+          "label": "residual.1"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/debug.data[14]",
+          "enabled": true,
+          "label": "residual.2"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/debug.data[15]",
+          "enabled": true,
+          "label": "residual.3"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": false,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 5,
+      "foxglovePanelTitle": "residual"
+    },
+    "Plot!20x4rx1": {
+      "paths": [
+        {
+          "value": "/out/debug.data[10]",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": false,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "foxglovePanelTitle": "point num",
+      "followingViewWidth": 5
+    },
+    "Plot!4feazq5": {
+      "paths": [
+        {
+          "value": "/out/debug.data[0]",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": false,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 5,
+      "foxglovePanelTitle": "total process time"
+    },
+    "Plot!2dor16u": {
+      "paths": [
+        {
+          "value": "/out/debug.data[11]",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "label": "add cld"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": false,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 5,
+      "foxglovePanelTitle": "localmap"
+    },
+    "Plot!35pullo": {
+      "paths": [
+        {
+          "value": "/out/debug.data[1]",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": false,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 5,
+      "foxglovePanelTitle": "imu process time"
+    },
+    "Plot!2f37hj0": {
+      "paths": [
+        {
+          "value": "/out/debug.data[4]",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "label": "process"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/debug.data[7]",
+          "enabled": false,
+          "label": "cal norm"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/debug.data[8]",
+          "enabled": false,
+          "label": "extract"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/debug.data[9]",
+          "enabled": false,
+          "label": "cal h matrix"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": false,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "foxglovePanelTitle": "iekf",
+      "followingViewWidth": 5
+    },
+    "Tab!eflef": {
+      "activeTabIdx": 2,
+      "tabs": [
+        {
+          "title": "quaternion",
+          "layout": "Plot!8leamu"
+        },
+        {
+          "title": "euler",
+          "layout": "Plot!jvskw4"
+        },
+        {
+          "title": "linear_vel",
+          "layout": {
+            "first": "Plot!bzdsax",
+            "second": "Plot!20ds330",
+            "direction": "column"
+          }
+        }
+      ]
+    },
+    "NodePlayground!36d06bw": {
+      "selectedNodeId": "3aa88757-a1a3-4d27-a473-9561e566babe",
+      "autoFormatOnSave": true
+    },
+    "Plot!8leamu": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/odom.pose.pose.orientation.w",
+          "enabled": true
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/odom.pose.pose.orientation.x",
+          "enabled": true
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/odom.pose.pose.orientation.y",
+          "enabled": true
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/odom.pose.pose.orientation.z",
+          "enabled": true
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240
+    },
+    "Plot!jvskw4": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/foxglove/odom/euler.roll",
+          "enabled": true
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/foxglove/odom/euler.pitch",
+          "enabled": true
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/foxglove/odom/euler.yaw",
+          "enabled": true
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240
+    },
+    "Plot!bzdsax": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/odom.twist.twist.linear.x",
+          "enabled": true
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/odom.twist.twist.linear.y",
+          "enabled": true
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/out/odom.twist.twist.linear.z",
+          "enabled": true
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": false,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240
+    },
+    "Plot!20ds330": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/foxglove/odom/marker.entities[0].arrows[0].pose.orientation.w",
+          "enabled": true
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/foxglove/odom/marker.entities[0].arrows[0].pose.orientation.x",
+          "enabled": true
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/foxglove/odom/marker.entities[0].arrows[0].pose.orientation.y",
+          "enabled": true
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/foxglove/odom/marker.entities[0].arrows[0].pose.orientation.z",
+          "enabled": true
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": false,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240
+    },
+    "Tab!304j0fg": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "layout": {
+            "first": {
+              "first": {
+                "first": "Plot!4kcdlrg",
+                "second": {
+                  "first": "Plot!2ai77bn",
+                  "second": "Plot!3pl92mq",
+                  "direction": "column"
+                },
+                "direction": "column",
+                "splitPercentage": 32.080536912751676
+              },
+              "second": {
+                "first": {
+                  "first": "3D!4g849f2",
+                  "second": "Plot!7xwviy",
+                  "direction": "column",
+                  "splitPercentage": 73.9917589042617
+                },
+                "second": "Plot!4fd3tnv",
+                "direction": "column",
+                "splitPercentage": 78.18371607515657
+              },
+              "direction": "row",
+              "splitPercentage": 27.434906639004147
+            },
+            "second": {
+              "first": {
+                "first": "Plot!20x4rx1",
+                "second": {
+                  "first": "Plot!4feazq5",
+                  "second": "Plot!2dor16u",
+                  "direction": "column"
+                },
+                "direction": "column",
+                "splitPercentage": 34.31635388739946
+              },
+              "second": {
+                "first": "Plot!35pullo",
+                "second": "Plot!2f37hj0",
+                "direction": "column",
+                "splitPercentage": 48.24016563146999
+              },
+              "direction": "column",
+              "splitPercentage": 57.51565762004175
+            },
+            "direction": "row",
+            "splitPercentage": 74.79826194909994
+          },
+          "title": "1"
+        },
+        {
+          "title": "2",
+          "layout": {
+            "first": "Tab!eflef",
+            "second": "NodePlayground!36d06bw",
+            "direction": "column"
+          }
+        }
+      ]
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {
+    "3e1ef896-1805-4b61-9029-dd7c3ab0f526": {
+      "sourceCode": "import { Input, Message } from \"./types\";\nimport { quaternionToEuler, Quaternion, Euler } from \"./quaternions\";\n\nexport const inputs = [\"/out/odom\"];\nexport const output = \"/foxglove/odom/euler\";\n\nfunction move_angle(angle: number): number {\n  while (angle > 160.0) {\n    angle -= 360.0;\n  }\n  return angle;\n}\n\nexport default function script(event: Input<\"/out/odom\">): Euler {\n  let q: Quaternion = {\n    w: event.message.pose.pose.orientation.w,\n    x: event.message.pose.pose.orientation.x,\n    y: event.message.pose.pose.orientation.y,\n    z: event.message.pose.pose.orientation.z,\n  };\n  let ret: Euler = quaternionToEuler(q);\n  ret.roll = move_angle(ret.roll);\n  ret.pitch = move_angle(ret.pitch);\n  ret.yaw = move_angle(ret.yaw);\n  return ret;\n}\n",
+      "name": "odom_quaternion2euler"
+    },
+    "3aa88757-a1a3-4d27-a473-9561e566babe": {
+      "sourceCode": "// This example shows how to publish a Marker message from a User Script.\n//\n// Publishing Marker messages with a User Script is a good way to visualize non-visual\n// data.\n//\n// For example, if your robot calculates some projected paths and publishes them between two\n// subsystems as a message, you can make a script that visualizes the path as a line list marker and view it in the 3D\n// panel.\n\nimport { Input, Message } from \"./types\";\nimport { quaternionToEuler, Quaternion, Euler } from \"./quaternions\";\n\nexport const inputs = [\"/out/odom\"];\nexport const output = \"/foxglove/odom/marker\";\n\n// Our script will output a Marker message.\ntype Marker = Message<\"foxglove_msgs/SceneUpdate\">;\ntype Deletion = Message<\"foxglove_msgs/SceneEntityDeletion\">;\ntype Entities = Message<\"foxglove_msgs/SceneEntity\">;\ntype Arrow = Message<\"foxglove_msgs/ArrowPrimitive\">;\n\ntype Vector3 = {\n  x: number;\n  y: number;\n  z: number;\n};\n\nfunction cross_product(a: Vector3, b: Vector3): Vector3 {\n  return {\n    x: a.y * b.z - a.z * b.y,\n    y: a.z * b.x - a.x * b.z,\n    z: a.x * b.y - a.y * b.x,\n  };\n}\n\nfunction length(vec: Vector3): number {\n  return Math.sqrt(vec.x * vec.x + vec.y * vec.y + vec.z * vec.z);\n}\n\nfunction normalize(vec: Vector3): Vector3 {\n  let len = length(vec);\n  return { x: vec.x / len, y: vec.y / len, z: vec.z / len };\n}\n\nfunction vec2quaternion(vec: Vector3): Quaternion {\n  let ret: Quaternion = { w: 1.0, x: 0, y: 0, z: 0 };\n  vec = normalize(vec);\n  let axis: Vector3 = cross_product({ x: 1.0, y: 0.0, z: 0.0 }, vec);\n  ret.x = axis.x;\n  ret.y = axis.y;\n  ret.z = axis.z;\n  ret.w = 1 + vec.x;\n  let ret_len = Math.sqrt(\n    ret.x * ret.x + ret.y * ret.y + ret.z * ret.z + ret.w * ret.w,\n  );\n  return {\n    w: ret.w / ret_len,\n    x: ret.x / ret_len,\n    y: ret.y / ret_len,\n    z: ret.z / ret_len,\n  };\n}\n\n// If you want to output multiple markers for a single input message, use a MarkerArray.\n// The marker array message has one field, `markers`, which is an array of Marker messaages.\n// type MarkerArray = Message<\"visualization_msgs/MarkerArray\">;\n\nexport default function script(event: Input<\"/out/odom\">): Marker {\n  let vec = {\n    x: event.message.twist.twist.linear.x,\n    y: event.message.twist.twist.linear.y,\n    z: event.message.twist.twist.linear.z,\n  };\n  let norm: number = Math.sqrt(vec.x * vec.x + vec.y * vec.y + vec.z * vec.z);\n  let len: number = norm > 1 ? 1 : norm;\n  vec.x /= norm;\n  vec.y /= norm;\n  vec.z /= norm;\n  let arw: Arrow = {\n    pose: {\n      position: {\n        x: event.message.pose.pose.position.x,\n        y: event.message.pose.pose.position.y,\n        z: event.message.pose.pose.position.z,\n      },\n      orientation: vec2quaternion(vec),\n    },\n    shaft_length: len * 0.75,\n    shaft_diameter: len * 0.1,\n    head_length: len * 0.25,\n    head_diameter: len * 0.15,\n    color: {\n      r: 1.0,\n      g: 1.0,\n      b: 0.0,\n      a: 1.0,\n    },\n  };\n  let dlt: Deletion = {\n    timestamp: event.message.header.stamp,\n    type: 1,\n    id: \"\",\n  };\n  let ety: Entities = {\n    timestamp: event.message.header.stamp,\n    frame_id: \"odom\",\n    id: \"0\",\n    lifetime: {\n      sec: 1,\n      nsec: 0,\n    },\n    frame_locked: true,\n    metadata: [],\n    arrows: [arw],\n    cubes: [],\n    lines: [],\n    cylinders: [],\n    spheres: [],\n    triangles: [],\n    models: [],\n    texts: [],\n  };\n  return {\n    deletions: [dlt],\n    entities: [ety],\n  };\n}\n",
+      "name": "velocity-marker"
+    }
+  },
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": "Tab!304j0fg"
+}

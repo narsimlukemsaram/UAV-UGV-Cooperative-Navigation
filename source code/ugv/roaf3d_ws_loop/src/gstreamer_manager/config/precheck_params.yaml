@@ -1,0 +1,14 @@
+# 网络配置
+rtsp_source: "rtsp://192.168.144.25:8554/main.264"
+ground_station_ip: "192.168.144.129"
+udp_port: 7002
+
+# 编码参数
+bitrate: 6000
+keyframe_period: 30
+
+# 硬件检查配置
+check_vaapi: true
+vaapi_device: "/dev/dri/renderD128"
+check_rtsp_timeout: 5
+check_udp_port: true

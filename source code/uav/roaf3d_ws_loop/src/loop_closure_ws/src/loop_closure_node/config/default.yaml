@@ -1,0 +1,27 @@
+/loop_closure_node:
+  ros__parameters:
+    common:
+      isRunOffline: true
+      load_bag_path: /home/khadas/prior_map/2026-07-08-11-23-42
+      sub_cloud_topic: /out/cld/body
+      sub_odom_topic: /mavros/odometry/out
+      sub_gps_topic: /gps/fix
+    extrinsic_T: [-0.011, -0.02329, 0.04412]
+    extrinsic_R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+    GPS_To_Odom: [1.0, 0.0, 0.0, 0.027]
+    useGpsAltitude: false
+    directoryPath: /home/robot/loop_closure_ws/data/
+    pointSkipNum: 4
+    currFrameNumForICP: 1
+    historyKeyFrameSearchNum: 100
+    loopNoiseScore: 0.01
+    loopFitnessScoreThresshold: 0.12
+    graphUpdateTimes: 3
+    historyKeyFrameSearchRadius: 5.0
+    historyKeyFrameSearchTimeDiff: 30.0
+    loopClosureFrequency: 2.0
+    useDescriptor: false
+    scancontext:
+      useScanContext: false
+      scDisThresh: 0.3
+      scMaximumRadius: 80.0
